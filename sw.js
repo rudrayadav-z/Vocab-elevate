@@ -1,6 +1,6 @@
 /* Offline shell. Reviews work with no connection; lookups need one. */
-const CACHE = "vocario-v28";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/app-192.png", "./icons/tab-32.png", "./icons/tab.svg", "./mascot/wave.png", "./mascot/read.png", "./mascot/think.png"];
+const CACHE = "vocario-v29";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./signature.css", "./fonts/fonts.css", "./fonts/jersey.ttf", "./fonts/rubik.ttf", "./sparks.js", "./vocario_share.js", "./icons/app-192.png", "./icons/tab-32.png", "./icons/tab.svg", "./mascot/wave.png", "./mascot/read.png", "./mascot/think.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

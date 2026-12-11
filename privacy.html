@@ -5,38 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vocario Privacy Policy</title>
 <meta name="description" content="How Vocario and the Vocario browser extension handle your data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23FF5A4E%22/%3E%3Cg transform=%22translate(16 28.5) scale(.27)%22%3E%3Cpath transform=%22rotate(-17)%22 d=%22M0 0C-15-22-13-72 0-88C13-72 15-22 0 0Z%22 fill=%22%23FFF6EC%22/%3E%3Cpath transform=%22rotate(17)%22 d=%22M0 0C-15-22-13-72 0-88C13-72 15-22 0 0Z%22 fill=%22%23FFF6EC%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="icon" href="icons/tab-32.png?v=3" type="image/png" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#FBFCFF;--panel:#ffffff;--ink:#151A3A;--ink2:#5B6285;--edge:#151A3A;--accent:#FF5A4E;--link:#2A36E8;--rule:#E3E8F6}
-@media (prefers-color-scheme: dark){:root{--bg:#12162E;--panel:#1B2042;--ink:#F3F1FF;--ink2:#A9B0D6;--edge:#070915;--accent:#FF6B60;--link:#8A93FF;--rule:#2C335F}}
+:root{--bg:#10101e;--panel:#221c2c;--ink:#fff1df;--ink2:#d0c5cf;--edge:#584453;--accent:#ffac69;--link:#ffac69}
+html[data-mode="light"]{--bg:#f3ede5;--panel:#fffaf4;--ink:#29212b;--ink2:#685965;--edge:#d7c5b9;--accent:#944010;--link:#944010}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
-.box{background:var(--panel);border:2px solid var(--edge);border-radius:22px;box-shadow:7px 7px 0 rgba(42,54,232,.22);padding:28px 26px}
+.box{background:var(--panel);border:3px solid var(--edge);box-shadow:5px 5px 0 var(--edge);padding:26px 24px}
 header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-header img{width:56px;height:56px;border-radius:14px}
-h1{font-family:"Jersey 15","Rubik",sans-serif;font-weight:400;font-size:clamp(34px,7vw,46px);line-height:1;margin:0}
-h2{font-size:19px;font-weight:700;line-height:1.4;margin:30px 0 8px;color:var(--ink)}
+header img{width:56px;height:56px;image-rendering:pixelated}
+h1{font-family:"Press Start 2P",monospace;font-size:clamp(15px,3.4vw,20px);line-height:1.6;margin:0}
+h2{font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.7;margin:30px 0 8px;color:var(--accent)}
 p,li{color:var(--ink)}
 .muted{color:var(--ink2);font-size:15px}
 a{color:var(--link)}
 ul{padding-left:22px}
 li{margin:4px 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
-th,td{text-align:left;border:2px solid var(--rule);padding:7px 9px;vertical-align:top}
+th,td{text-align:left;border:2px solid var(--edge);padding:7px 9px;vertical-align:top}
 th{background:var(--bg)}
 .wrap{overflow-x:auto}
+body{font-family:Rubik,system-ui,sans-serif}.box{border-width:1px;border-radius:16px;box-shadow:0 8px 28px #100d191f}h1,h2{font-family:"Jersey 15",system-ui,sans-serif;font-weight:400;line-height:1}h1{font-size:44px}h2{font-size:30px}
 </style>
+<script>try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem("vocario.look")||"{}").mode==="light"?"light":"dark"}catch{}</script>
+<script data-vocario-field defer src="sparks.js"></script>
 </head>
 <body>
 <main>
   <div class="box">
     <header>
-      <img src="icons/icon-192.png" alt="Vocario">
+      <img src="mascot/logo.png" alt="Vocario bunny">
       <div>
         <h1>Privacy Policy</h1>
         <div class="muted">Vocario website and Vocario browser extension · Last updated 25 October 2026</div>
@@ -70,7 +70,7 @@ th{background:var(--bg)}
       <li><b>Google</b>, only if you choose "Sign in with Google".</li>
       <li><b>Dictionary services</b> (<a href="https://www.datamuse.com/api/">Datamuse</a>, <a href="https://en.wiktionary.org/">Wiktionary</a> and <a href="https://dictionaryapi.dev/">Free Dictionary API</a>) receive the single word you look up, and nothing about you.</li>
       <li><b>Cloudflare</b> hosts the website.</li>
-      <li><b>Google Fonts</b> provides the fonts the website uses.</li>
+
     </ul>
     <p>We never sell, rent or trade your information, and we don't use it for anything other than running Vocario.</p>
 
