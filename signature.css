@@ -62,12 +62,12 @@ html[data-mode="light"] {
 }
 
 body { background:radial-gradient(ellipse at 80% 30%,var(--glow),transparent 53%) fixed,var(--bg); }
-.brand-text { font:700 1.65rem/1 var(--body); letter-spacing:-.055em; color:var(--ink); }
+.brand-text { font:400 23px/1.15 var(--arcade); letter-spacing:-.02em; color:var(--ink); }
 .brand-text b { color:var(--coral-ink); }
 .topbar { background:var(--bg); border-bottom:1px solid var(--rule); }
 .tab[aria-selected="true"] { background:var(--surface2); color:var(--ink); box-shadow:inset 0 -2px var(--coral); }
 .tab .n { color:var(--on-coral); }
-.ptitle { font-size:clamp(42px,6vw,76px); line-height:.95; }
+.ptitle { font:400 clamp(26px,4vw,48px)/1.13 var(--arcade); }
 .wcard,.face,.stack .wcard { border:1px solid var(--coral-ink); border-radius:14px; background:linear-gradient(135deg,var(--surface2),var(--surface) 65%); box-shadow:inset 0 0 0 4px var(--surface),var(--lift); }
 .wcard .wtop { padding-bottom:12px; border-bottom:1px solid var(--rule); }
 .row,.stat,.acctrow,.lbrow { border-width:1px; }
@@ -75,7 +75,7 @@ body { background:radial-gradient(ellipse at 80% 30%,var(--glow),transparent 53%
 .row { border-inline-start:3px solid var(--coral); }
 #authGate { align-items:center; gap:clamp(36px,8vw,120px); padding:64px 24px; }
 .auth-intro { max-width:440px; }
-.auth-intro p { margin:36px 0 0; font:400 clamp(68px,8.8vw,134px)/.81 var(--display); letter-spacing:-.025em; }
+.auth-intro p { margin:36px 0 0; font:400 clamp(48px,6.5vw,84px)/1.09 var(--arcade); letter-spacing:-.02em; }
 .authcard { flex:0 1 400px; padding:24px; max-width:400px; background:var(--surface); border:1px solid var(--coral-ink); border-radius:16px; box-shadow:6px 7px 0 var(--surface2),7px 8px 0 var(--rule),var(--lift); }
 .authcard .brand-text { display:none; }
 .authcard .mimg { width:76px; height:auto; }
@@ -84,7 +84,7 @@ body { background:radial-gradient(ellipse at 80% 30%,var(--glow),transparent 53%
 @media(max-width:720px) {
   #authGate { flex-direction:column; gap:16px; padding:58px 16px 30px; }
   .auth-intro { width:100%; max-width:400px; }
-  .auth-intro p { margin:7px 0 0; font-size:38px; line-height:1; }
+  .auth-intro p { margin:7px 0 0; font-size:clamp(21px,5.4vw,31px); line-height:1.16; }
   .auth-intro br { display:none; }
   .authcard { flex:auto; }
 }
@@ -95,3 +95,41 @@ body { background:radial-gradient(ellipse at 80% 30%,var(--glow),transparent 53%
 .mastery { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-2); border-top:1px solid var(--rule); padding-top:10px; margin-top:15px; }
 .mastery .pips {color:var(--coral-ink);white-space:nowrap}.mastery b{color:var(--ink)}
 .face .mastery{margin:0 20px 16px}.face.back .pad{min-height:0}.row .mastery{flex-wrap:wrap;gap:4px 8px;margin:0;border:0;padding:0}.row .mastery>span:first-child{position:absolute;clip-path:inset(50%)}
+
+/* Large arcade titles and a quieter pixel face for continuous reading. */
+.auth-intro p, .ptitle, .authh, .empty h3 {
+  text-shadow: 0 2px var(--surface), 0 4px var(--coral);
+  overflow-wrap: anywhere;
+}
+.brand-text b { font-weight:400; }
+.authh, .empty h3, .unbox h3 { font:400 clamp(23px,3.2vw,31px)/1.22 var(--arcade); }
+.authgo, .lookup button, .btn.primary, .gbtn .l {
+  font:400 15px/1.25 var(--arcade);
+}
+.authcard input, .field input, .field select, .lookup input, .typed input { font-family:var(--body); }
+.tab { font-size:16px; font-weight:600; }
+.hint, .bub, .tapme, .authswitch, .auth-remember { font-size:16px; }
+.wdef, .def, .prompt, .row .d, .eg { line-height:1.5; overflow-wrap:anywhere; }
+.ipa, .wmeta { font-family:Rubik,system-ui,sans-serif; }
+.whw, .hw { text-shadow:0 3px var(--edge); }
+html[data-mode="light"] :is(.whw,.hw) { text-shadow:0 3px var(--mark); }
+@media(min-width:1241px) {
+  .topin { gap:12px; }
+  .tab { padding-inline:8px; }
+  .hud { gap:8px; }
+}
+@media(max-width:720px) {
+  .brand-text { font-size:20px; }
+  .wm .brand-text { font-size:clamp(15px,4.5vw,20px); }
+  .auth-intro p { text-shadow:0 1px var(--surface),0 2px var(--coral); }
+  .lookup button, .btn.primary { font-size:14px; padding-inline:14px; }
+  .rvbuddy .bub { font-size:15px; }
+  .authcard { padding:20px 16px; }
+  .ptitle { font-size:clamp(23px,6vw,36px); }
+}
+@media(max-width:400px) {
+  .hud { gap:5px; }
+  .topin { padding-inline:9px; gap:6px; }
+  .streakpill { padding-inline:5px; gap:3px; }
+  .gbtn .l { font-size:14px; }
+}

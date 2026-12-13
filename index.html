@@ -18,16 +18,16 @@
 <meta name="theme-color" content="#10101e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23FF5A4E%22/%3E%3Cg transform=%22translate(16 28.5) scale(.27)%22%3E%3Cpath transform=%22rotate(-17)%22 d=%22M0 0C-15-22-13-72 0-88C13-72 15-22 0 0Z%22 fill=%22%23FFF6EC%22/%3E%3Cpath transform=%22rotate(17)%22 d=%22M0 0C-15-22-13-72 0-88C13-72 15-22 0 0Z%22 fill=%22%23FFF6EC%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="icon" href="icons/tab-32.png?v=3" type="image/png" sizes="32x32">
-<link rel="icon" href="icons/tab-16.png?v=3" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="icons/app-180.png?v=3">
+<link rel="icon" href="tab-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="tab-16.png?v=3" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="app-180.png?v=3">
 <link rel="preconnect" href="https://api.datamuse.com" crossorigin>
 <link rel="preconnect" href="https://en.wiktionary.org" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts.css?v=31">
 <style>
 /* ============================================================
    VOCARIO · one look, light and dark
-   Jersey 15 only at display sizes, Rubik for everything you read.
+   Bungee titles, Jersey 15 word cards, Pixelify Sans interface.
    ============================================================ */
 :root{
   --bg:#FBFCFF; --grid:#EEF2FB;
@@ -47,7 +47,8 @@
   --press:0 4px 0 0 var(--edge);
   --scrim:rgba(21,26,58,.5);
   --display:"Jersey 15", "Rubik", system-ui, sans-serif;
-  --body:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arcade:Bungee,"Jersey 15",system-ui,sans-serif;
+  --body:"Pixelify Sans","Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
@@ -331,18 +332,22 @@ nav.tabs{display:flex;gap:2px;margin-left:4px}
 .chip:hover{border-color:var(--edge);color:var(--ink)}
 .chip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .chip[disabled]{opacity:.45;cursor:not-allowed}
-.rvstage{position:relative;max-width:780px;margin-top:22px}
-.rvbuddy{position:absolute;left:calc(100% + 28px);top:16px;width:190px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.rvbuddy .br{width:132px}
+.rvstage{display:grid;grid-template-columns:minmax(0,1fr) 165px;align-items:start;gap:20px;margin-top:22px}
+.rvbuddy{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.rvbuddy .br{width:110px}
+.rvbuddy .bub{max-width:100%;overflow-wrap:anywhere}
 .rvbuddy .bub::after{right:auto;left:50%;margin-left:-5px}
-@media(max-width:1180px){
-  .rvbuddy{position:static;width:auto;flex-direction:row;justify-content:flex-end;align-items:flex-end;margin:0 0 8px;gap:10px}
-  .rvbuddy .br{width:84px}
-  .rvbuddy .bub{align-self:flex-start;margin-top:4px}
-  .rvbuddy .bub::after{right:auto;left:100%;top:60%;margin:0 0 0 -6px;transform:rotate(-45deg)}
-  .rvbuddy .tiphint{display:none}
+@media(min-width:901px){
+  .rvtop,.rvopts,.rv .grade,.rv .typed,.rv .tapme{max-width:calc(100% - 185px)}
 }
-.stage{perspective:1800px}
+@media(max-width:900px){
+  .rvstage{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rvbuddy{order:-1;flex-direction:row;justify-content:flex-end;align-items:center;padding-top:0;padding-right:8px}
+  .rvbuddy .br{flex:none;width:78px}
+  .rvbuddy .bub{max-width:min(65%,300px)}
+  .rvbuddy .bub::after{left:100%;top:50%;margin:-5px 0 0 -6px;transform:rotate(-45deg)}
+}
+.stage{min-width:0;perspective:1800px}
 .card3d{position:relative;width:100%;min-height:380px;transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer;display:grid}
 .card3d.flip{transform:rotateY(180deg)}
 .face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -548,14 +553,10 @@ label.opt .note{grid-column:1;font-size:14px;color:var(--ink-2)}
   .rvopts .counts{flex-basis:100%;margin:0 0 2px;font-size:13px}
   .rvopts .chip{font-size:13px;padding:6px 11px}
   .rvstage{margin-top:14px}
-  .rvbuddy{position:absolute;left:14px;right:14px;bottom:14px;z-index:5;margin:0;width:auto;flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:6px;pointer-events:none}
-  .rvbuddy .br{flex:none;width:76px;pointer-events:auto}
+  .rvbuddy .br{width:70px}
   .rvbuddy .br .plat{height:12px;margin-top:-8px}
-  .rvbuddy .bub{flex:0 1 auto;width:auto;align-self:flex-end;margin:0 0 46px;font-size:13px;max-width:60%;box-shadow:none}
-  .rvbuddy .bub::after{right:auto;left:100%;top:55%;margin:0 0 0 -6px;transform:rotate(-45deg)}
   .stage{position:relative;z-index:1}
   .card3d{min-height:270px}
-  .pad{padding-bottom:132px}
   .hw{font-size:52px}
   .grade{margin-top:16px}
   .tapme{margin-top:12px;font-size:14px}
@@ -565,9 +566,9 @@ label.opt .note{grid-column:1;font-size:14px;color:var(--ink-2)}
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="vocario_share.js"></script>
-<link rel="stylesheet" href="signature.css">
-<script data-vocario-field defer src="sparks.js"></script>
+<script src="vocario_share.js?v=31"></script>
+<link rel="stylesheet" href="signature.css?v=31">
+<script data-vocario-field defer src="sparks.js?v=31"></script>
 </head>
 <body>
 
@@ -1931,6 +1932,7 @@ function renderStudy(){
   const done = state.log.filter(l => l.t >= t0).length, total = done + q.total;
   const pct = total ? Math.round(100 * done / total) : 0;
 
+  ctxBuddy("study", null, { pose:"think" });
   el.innerHTML = `
   <div class="rv">
     <div class="rvtop">
@@ -1944,13 +1946,13 @@ function renderStudy(){
       <button type="button" class="chip ${S().typed && S().dir==="d2w" ? "on" : ""}" data-act="opt" data-k="typed" aria-pressed="${!!(S().typed && S().dir==="d2w")}" title="See the meaning and type the word; spelling is checked before you grade yourself">Type your answer</button>
     </div>
     <div class="rvstage">
-      ${(ctxBuddy("study"), "")}<div class="rvbuddy">${buddyBub()}${buddyImg()}<p class="tiphint">Tap me. Double-tap for a surprise.</p></div>
       <div class="stage">
         <div class="card3d ${ui.flipped ? "flip" : ""}" id="card3d" role="button" tabindex="0" aria-label="${ui.flipped ? "Card, showing the answer" : "Card. Press to see the answer"}">
           <div class="face" ${ui.flipped ? 'aria-hidden="true"' : ""}>${f.front}</div>
           <div class="face back" ${ui.flipped ? "" : 'aria-hidden="true"'}>${f.back}${masteryFooter(card)}</div>
         </div>
       </div>
+      <div class="rvbuddy">${buddyBub()}${buddyImg()}</div>
     </div>
     ${ui.flipped ? `
       <div class="grade fadein" role="group" aria-label="How well did you know it?">

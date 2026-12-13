@@ -28,6 +28,7 @@ function vocarioSparks(preview = document.documentElement) {
   let frameId = 0;
   let previousFrame = 0;
   let lastMove = 0;
+  let touchBurst = null;
 
   function draw(now, step) {
     context.clearRect(0, 0, width, height);
@@ -49,6 +50,23 @@ function vocarioSparks(preview = document.documentElement) {
       pen.stroke();
     }
     pen.shadowBlur = 0;
+    if (touchBurst) {
+      const age = Math.max(0, (now - touchBurst.time) / lifetime);
+      if (age >= 1) {
+        touchBurst = null;
+      } else {
+        // Draw above the card so a tap is visible even over opaque panels.
+        pen.fillStyle = `rgba(255, 164, 80, ${.95 * (1 - age)})`;
+        for (let i = 0; i < 12; i++) {
+          const angle = i * Math.PI / 6 + age * .8;
+          const distance = 16 + (i % 2 ? 56 : 36) * (1 - (1 - age) ** 2);
+          const x = touchBurst.x + Math.cos(angle) * distance;
+          const y = touchBurst.y + Math.sin(angle) * distance;
+          pen.fillRect(x - 3, y - 1, 6, 2);
+          pen.fillRect(x - 1, y - 3, 2, 6);
+        }
+      }
+    }
 
     let settling = false;
     for (const mote of motes) {
@@ -75,7 +93,7 @@ function vocarioSparks(preview = document.documentElement) {
     previousFrame = now;
     const settling = draw(now, step);
     if (now - lastMove > 650) pointer.active = false;
-    frameId = pointer.active || trail.length || settling ? requestAnimationFrame(animate) : 0;
+    frameId = pointer.active || touchBurst || trail.length || settling ? requestAnimationFrame(animate) : 0;
     if (!frameId) previousFrame = 0;
   }
 
@@ -103,12 +121,16 @@ function vocarioSparks(preview = document.documentElement) {
     draw(performance.now(), 0);
   }
 
-  preview.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+  function track(event, newTouch = false) {
+    if (reducedMotion.matches) return;
     const bounds = fullPage ? {left:0, top:0} : preview.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top + (fullPage ? 0 : preview.scrollTop);
     const now = performance.now();
+    if (newTouch) {
+      pointer.active = false;
+      touchBurst = { x, y, time: now };
+    }
     if (!pointer.active) trail.push({ x, y, time: now, start: true });
     if (pointer.active && Math.hypot(x - pointer.x, y - pointer.y) > 1) {
       if (!trail.length) trail.push({ x: pointer.x, y: pointer.y, time: now, start: true });
@@ -119,14 +141,28 @@ function vocarioSparks(preview = document.documentElement) {
     pointer.y = y;
     pointer.active = true;
     if (!frameId) frameId = requestAnimationFrame(animate);
+  }
+  preview.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') track(event);
   }, options);
-  preview.addEventListener('pointerleave', () => { pointer.active = false; }, options);
+  preview.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') pointer.active = false;
+  }, options);
+  // Passive touch events continue during native scrolling, even after pointercancel.
+  const touchOptions = { ...options, passive:true, capture:true };
+  preview.addEventListener('touchstart', event => {
+    if (event.touches.length === 1) track(event.touches[0], true);
+  }, touchOptions);
+  preview.addEventListener('touchmove', event => {
+    if (event.touches.length === 1) track(event.touches[0]);
+  }, touchOptions);
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches) return;
     if (frameId) cancelAnimationFrame(frameId);
     frameId = 0;
     previousFrame = 0;
     pointer.active = false;
+    touchBurst = null;
     trail = [];
     resize();
   }, options);
@@ -138,6 +174,7 @@ function vocarioSparks(preview = document.documentElement) {
     cancelAnimationFrame(frameId);
     frameId = previousFrame = 0;
     pointer.active = false;
+    touchBurst = null;
     trail = [];
     resize();
   }, options);

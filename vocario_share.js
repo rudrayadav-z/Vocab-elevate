@@ -19,11 +19,11 @@
   const NUNITO = '"Nunito", system-ui, sans-serif';
   const QUICKSAND = '"Quicksand", ui-rounded, system-ui, sans-serif';
   const JERSEY = '"Jersey 15", "Rubik", system-ui, sans-serif';
-  const RUBIK = '"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif';
+  const PIXEL_BODY = '"Pixelify Sans", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif';
 
   /** Per-theme card styling. Gamified/light is the original look. */
   const BASE = {
-    blend:      { fHead:JERSEY, fBody:RUBIK, headW:"400", headI:"",      wMax:150, wMin:56, dSize:50, dMin:38, lh:1.34, pillSize:36, pillH:66, pillW:"600", brandSize:64, brandW:"400", userSize:36, bw:6, r:44, shadow:"hard", sh:18, barH:22, ui:{ head:RUBIK, body:RUBIK, headS:18, tabS:13, btnS:14, bw:2, r:14, hard:true } },
+    blend:      { fHead:JERSEY, fBody:PIXEL_BODY, headW:"400", headI:"",      wMax:150, wMin:56, dSize:50, dMin:38, lh:1.34, pillSize:36, pillH:66, pillW:"600", brandSize:64, brandW:"400", userSize:36, bw:6, r:44, shadow:"hard", sh:18, barH:22, ui:{ head:PIXEL_BODY, body:PIXEL_BODY, headS:18, tabS:13, btnS:14, bw:2, r:14, hard:true } },
     gamified:   { fHead:PIXEL, fBody:VT,     headW:"400", headI:"",       wMax:76,  wMin:26, dSize:58, dMin:44, lh:1.10, pillSize:26, pillH:58, pillW:"400", brandSize:30, brandW:"400", userSize:46, bw:8, r:0,  shadow:"hard", sh:16, barH:28, ui:{ head:PIXEL, body:VT, headS:12, tabS:8, btnS:9, bw:3, r:0, hard:true } },
     minimal:    { fHead:INTER, fBody:INTER,  headW:"700", headI:"",       wMax:118, wMin:44, dSize:48, dMin:36, lh:1.32, pillSize:28, pillH:56, pillW:"600", brandSize:38, brandW:"700", userSize:36, bw:2, r:28, shadow:"soft", sh:0,  barH:8,  ui:{ head:INTER, body:INTER, headS:15, tabS:11, btnS:12, bw:1, r:8, hard:false } },
     elegant:    { fHead:PLAYFAIR, fBody:LORA, headW:"700", headI:"italic ", wMax:122, wMin:46, dSize:48, dMin:36, lh:1.34, pillSize:28, pillH:56, pillW:"500", brandSize:40, brandW:"700", userSize:36, bw:3, r:8,  shadow:"soft", sh:0,  barH:10, ui:{ head:PLAYFAIR, body:LORA, headS:16, tabS:11, btnS:12, bw:1, r:4, hard:false } },
