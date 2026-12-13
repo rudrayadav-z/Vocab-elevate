@@ -170,13 +170,13 @@ nav.tabs{display:flex;gap:2px;margin-left:4px}
 .br .mimg{width:100%;cursor:pointer;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%;position:relative;z-index:1;touch-action:manipulation}
 .br.a-hop .mimg{animation:hop .6s ease-out}
 .br.a-shake .mimg{animation:shake .6s ease-out}
-/* Keep the feet as the pivot. Give the outward quarter-turn room near the right edge. */
+/* Move into clear space before turning. The pivot stays put throughout the spin. */
 @keyframes spinRoom{
-  0%,50%,100%{translate:0;animation-timing-function:ease-out}
-  25%{translate:var(--spin-room,0px) 0;animation-timing-function:ease-in}
-  75%{translate:var(--spin-back,0px) 0;animation-timing-function:ease-in}
+  0%,100%{translate:0;scale:1}
+  10%,90%{translate:var(--spin-room,0px) 0;scale:var(--spin-scale,1)}
 }
-.br.a-spin .mimg{animation:spin .8s ease-in-out,spinRoom .8s linear}
+.br.a-spin{z-index:3}
+.br.a-spin .mimg{animation:spin .8s ease-in-out .1s both,spinRoom 1s ease-in-out}
 .br.a-wiggle .mimg{animation:wiggle .5s ease-in-out 2}
 .br .plat{display:block;width:112%;height:20px;margin-top:-13px;border-radius:50%;background:var(--plat);border:2px solid var(--edge)}
 .bub{position:relative;display:block;width:max-content;max-width:min(70vw,300px);margin:0;padding:8px 12px;
@@ -346,12 +346,13 @@ nav.tabs{display:flex;gap:2px;margin-left:4px}
 .rvbuddy .bub::after{right:auto;left:50%;margin-left:-5px}
 @media(min-width:1001px){
   .rv{position:relative;right:clamp(0px,50% - 450px,42px)}
+  .rvstage{--buddy-gap:clamp(16px,50vw - 480px,80px);column-gap:calc(16px + var(--buddy-gap));margin-right:calc(-1 * var(--buddy-gap))}
   .rvbuddy{position:relative;top:-20px;z-index:2}
   .rvtop,.rvopts,.rv .grade,.rv .typed,.rv .tapme{max-width:calc(100% - 224px)}
 }
 @media(max-width:1000px){
   .rvstage{grid-template-columns:minmax(0,1fr);gap:12px}
-  .rvbuddy{order:-1;flex-direction:row;justify-content:flex-end;align-items:center;padding-top:0;padding-right:clamp(44px,12vw,80px)}
+  .rvbuddy{order:-1;flex-direction:row;justify-content:flex-end;align-items:center;padding-top:0;padding-right:clamp(18px,5vw,36px)}
   .rvbuddy .br{flex:none;width:116px}
   .rvbuddy .bub{max-width:min(65%,300px)}
   .rvbuddy .bub::after{left:100%;top:50%;margin:-5px 0 0 -6px;transform:rotate(-45deg)}
@@ -1344,14 +1345,18 @@ function mountBuddy(root, ctx, key, opt){
   if(!rs.firstChild || ui.buddyCtx !== ctx){ ctxBuddy(ctx, key, opt); rs.innerHTML = buddyImg(); if(bs) bs.innerHTML = buddyBub(); }
 }
 document.addEventListener("animationstart", e => {
-  if(e.animationName !== "spin" || !e.target.matches(".br .mimg")) return;
+  if(e.animationName !== "spinRoom" || !e.target.matches(".br .mimg")) return;
   const img = e.target, box = img.parentElement.getBoundingClientRect();
   const panel = img.closest(".panel")?.getBoundingClientRect();
-  const edge = Math.min(document.documentElement.clientWidth, panel?.right ?? Infinity);
-  // Allow for the tallest pose even if the new image hasn't decoded yet.
-  const radius = Math.hypot(box.width / 2, box.width * 1.76) * 1.06;
-  img.style.setProperty("--spin-back", Math.max(0, (panel?.left ?? 0) + radius + 8 - box.left - box.width / 2) + "px");
-  img.style.setProperty("--spin-room", Math.min(0, edge - box.left - box.width / 2 - radius - 8) + "px");
+  const left = Math.max(0, panel?.left ?? 0) + 6;
+  const right = Math.min(document.documentElement.clientWidth, panel?.right ?? Infinity) - 6;
+  const height = img.complete && img.naturalWidth ? img.offsetHeight : box.width * 1.76;
+  const radius = Math.hypot(box.width / 2, height) * 1.06;
+  const scale = Math.min(1, (right - left) / (2 * radius));
+  const center = box.left + box.width / 2;
+  const pivot = Math.max(left + radius * scale, Math.min(center, right - radius * scale));
+  img.style.setProperty("--spin-room", (pivot - center) + "px");
+  img.style.setProperty("--spin-scale", scale);
 });
 /* single tap = new pose + small hop; double tap (two taps within 400 ms) = full 360° spin with a jump */
 let lastBuddyTap = 0;
