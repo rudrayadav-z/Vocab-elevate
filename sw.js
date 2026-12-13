@@ -1,5 +1,5 @@
 /* Offline shell. Reviews work with no connection; lookups need one. */
-const CACHE = "vocario-v31";
+const CACHE = "vocario-v32";
 const SHELL = ["./", "./index.html", "./privacy.html", "./manifest.webmanifest", "./signature.css?v=31", "./fonts.css?v=31", "./bungee.ttf", "./pixelify.ttf", "./jersey.ttf", "./rubik.ttf", "./sparks.js?v=31", "./vocario_share.js?v=31", "./app-192.png", "./tab-32.png", "./tab.svg", "./mascot/wave.png", "./mascot/read.png", "./mascot/think.png"];
 
 self.addEventListener("install", e => {
